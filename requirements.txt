@@ -1,0 +1,10 @@
+jupyterlab
+ipykernel
+ucimlrepo==0.0.7
+requests
+numpy
+pandas
+seaborn
+scipy
+matplotlib
+plotly
