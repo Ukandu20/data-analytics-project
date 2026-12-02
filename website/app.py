@@ -1,0 +1,46 @@
+from flask import Flask, render_template
+from pathlib import Path
+import sqlite3
+
+app = Flask(__name__)
+DB_PATH = Path(__file__).resolve().parent.parent / "database" / "project.db"
+
+def get_db_connection():
+    conn = sqlite3.connect(DB_PATH.as_uri() + "?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+@app.route("/")
+def index():
+    return render_template("index.html", show_records=False)
+
+@app.route("/records")
+def records():
+    conn = get_db_connection()
+    try:
+        patients = conn.execute("SELECT * FROM patients").fetchall()
+    finally:
+        conn.close()
+    
+    
+    chart_data = {}
+    for patient in patients:
+        category = patient["gender"]
+        chart_data[category] = chart_data.get(category, 0) + 1
+
+    return render_template("index.html", show_records=True,
+                           patients=patients,
+                           chart_labels=list(chart_data.keys()),
+                           chart_values=list(chart_data.values()))
+
+
+@app.route("/analysis")
+def analysis():
+    conn = get_db_connection()
+    try:
+        patients = conn.execute("SELECT * FROM patients").fetchall()
+    finally:
+        conn.close()
+
+if __name__ == "__main__":
+    app.run(debug=True)
