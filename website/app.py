@@ -21,17 +21,8 @@ def records():
         patients = conn.execute("SELECT * FROM patients").fetchall()
     finally:
         conn.close()
-    
-    
-    chart_data = {}
-    for patient in patients:
-        category = patient["gender"]
-        chart_data[category] = chart_data.get(category, 0) + 1
-
     return render_template("index.html", show_records=True,
-                           patients=patients,
-                           chart_labels=list(chart_data.keys()),
-                           chart_values=list(chart_data.values()))
+                           patients=patients)
 
 
 @app.route("/analysis")
@@ -41,6 +32,15 @@ def analysis():
         patients = conn.execute("SELECT * FROM patients").fetchall()
     finally:
         conn.close()
+
+    chart_data = {}
+    for patient in patients:
+        category = patient["gender"]
+        chart_data[category] = chart_data.get(category, 0) + 1
+
+    return render_template("analysis.html",
+                           chart_labels=list(chart_data.keys()),
+                           chart_values=list(chart_data.values()))
 
 if __name__ == "__main__":
     app.run(debug=True)

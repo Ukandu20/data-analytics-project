@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <title>patient Analytics Dashboard</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -11,6 +10,7 @@
     <form action="{{ url_for('records') }}" method="get">
         <button type="submit">Show Records</button>
     </form>
+    <p><a href="{{ url_for('analysis') }}">View Analysis</a></p>
     {% if show_records %}
     <h2>Patient Records</h2>
     <div class="records-scroll" role="region" aria-label="Patient records" tabindex="0">
@@ -35,22 +35,5 @@
     </table>
     </div>
     {% endif %}
-    <h2>Patient count by Gender</h2>
-    <div class="chart"><canvas id="patientChart"
-        data-labels="{{ chart_labels | tojson | forceescape }}"
-        data-values="{{ chart_values | tojson | forceescape }}"></canvas></div>
-        <script>
-            const patientCanvas = document.getElementById('patientChart');
-            new Chart(patientCanvas, {
-                type: 'bar',
-                data: {
-                    labels: JSON.parse(patientCanvas.dataset.labels),
-                    datasets: [{label: 'Total Patient Count',
-                                data: JSON.parse(patientCanvas.dataset.values),
-                                backgroundColor: 'steelblue'}]
-                },
-                options: {scales: {y: {beginAtZero: true}}}
-            });
-        </script>
 </body>
 </html>
