@@ -3,4 +3,7 @@ button { background: #003366; color: white; padding: 12px 20px; border: 0; borde
 table { width: 100%; border-collapse: collapse; background: white; }
 th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
 th { background: #003366; color: white; }
+.records-scroll { max-height: 451px; overflow: auto; }
+.records-scroll th, .records-scroll td { box-sizing: border-box; height: 41px; white-space: nowrap; }
+.records-scroll th { position: sticky; top: 0; z-index: 1; }
 .chart { max-width: 700px; background: white; padding: 20px; }

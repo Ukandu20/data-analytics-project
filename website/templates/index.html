@@ -13,6 +13,7 @@
     </form>
     {% if show_records %}
     <h2>Patient Records</h2>
+    <div class="records-scroll" role="region" aria-label="Patient records" tabindex="0">
     <table>
         <thead><tr>
             <th>ID</th><th>Age</th><th>Gender</th>
@@ -32,6 +33,7 @@
         {% endfor %}
         </tbody>
     </table>
+    </div>
     {% endif %}
     <h2>Patient count by Gender</h2>
     <div class="chart"><canvas id="patientChart"
