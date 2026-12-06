@@ -8,23 +8,84 @@
 </head>
 <body>
     <h1>Patient Analysis</h1>
-    <p><a href="{{ url_for('index') }}">Home</a> | <a href="{{ url_for('records') }}">View Records</a></p>
-    <h2>Patient count by Gender</h2>
-    <div class="chart"><canvas id="patientChart"
-        data-labels="{{ chart_labels | tojson | forceescape }}"
-        data-values="{{ chart_values | tojson | forceescape }}"></canvas></div>
+    <p><a href="{{ url_for('index') }}">
+        <button type="submit">Home</button></a> <a href="{{ url_for('records') }}"><button type="submit">View Records</button></a></p>
+    <div class="charts-row">
+      <section class="kpi-section">
+        <h2 class="chart-header">Patient count by Gender</h2>
+        <div class="chart"><canvas id="genderDistribution"
+            data-labels="{{ chart_labels | tojson | forceescape }}"
+            data-values="{{ chart_values | tojson | forceescape }}"></canvas>
+        </div>
+      </section>
+      <section class="kpi-section">
+        <h2 class="chart-header">Patient age distribution</h2>
+        <div class="chart"><canvas id="ageDistribution"
+            data-labels="{{ age_labels | tojson | forceescape }}"
+            data-values="{{ age_values | tojson | forceescape }}"></canvas>
+        </div>
+      </section>
+    </div>
+    
     <script>
-        const patientCanvas = document.getElementById('patientChart');
-        new Chart(patientCanvas, {
+        const valueLabels = {
+            id: 'valueLabels',
+            afterDatasetsDraw(chart) {
+                const { ctx } = chart;
+                ctx.save();
+                ctx.fillStyle = '#243447';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                chart.data.datasets.forEach((dataset, index) => {
+                    if (!chart.isDatasetVisible(index)) return;
+                    chart.getDatasetMeta(index).data.forEach((bar, i) => {
+                        if (dataset.data[i] != null) {
+                            ctx.fillText(dataset.data[i], bar.x, bar.y - 4);
+                        }
+                    });
+                });
+                ctx.restore();
+            }
+        };
+        const genderCanvas = document.getElementById('genderDistribution');
+        const ageCanvas = document.getElementById('ageDistribution');
+        new Chart(genderCanvas, {
             type: 'bar',
+            plugins: [valueLabels],
             data: {
-                labels: JSON.parse(patientCanvas.dataset.labels),
+                labels: JSON.parse(genderCanvas.dataset.labels),
                 datasets: [{label: 'Total Patient Count',
-                            data: JSON.parse(patientCanvas.dataset.values),
+                            data: JSON.parse(genderCanvas.dataset.values),
                             backgroundColor: 'steelblue'}]
             },
-            options: {scales: {y: {beginAtZero: true}}}
+            options: {
+                plugins: {legend: {position: 'right', display: false}},
+                layout: {padding: {top: 20}},
+                scales: {
+                    x: {title: {display: true, text: 'Gender'}},
+                    y: {beginAtZero: true, title: {display: true, text: 'Patient count'}}
+                }
+            }
         });
+        new Chart(ageCanvas, {
+                type: 'bar',
+                plugins: [valueLabels],
+                data: {
+                    labels: JSON.parse(ageCanvas.dataset.labels),
+                    datasets: [{label: 'Patient Age Distribution',
+                                data: JSON.parse(ageCanvas.dataset.values),
+                                backgroundColor: 'coral'}]
+                },
+                options: {
+                    plugins: {legend: {position: 'right', display: false}},
+                    layout: {padding: {top: 20}},
+                    scales: {
+                        x: {title: {display: true, text: 'Age group'}},
+                        y: {beginAtZero: true, ticks: {stepSize: 1}, title: {display: true, text: 'Patient count'}}
+                    }
+                }
+            });
     </script>
 </body>
 </html>

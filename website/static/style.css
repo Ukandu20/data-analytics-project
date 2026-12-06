@@ -1,5 +1,7 @@
 body { font-family: Arial, sans-serif; margin: 30px; background: #f4f6f9; color: #243447; }
 button { background: #003366; color: white; padding: 12px 20px; border: 0; border-radius: 5px; cursor: pointer; }
+.page-navigation { display: flex; flex-wrap: wrap; gap: 10px; }
+.nav-button { background: #003366; color: white; padding: 12px 20px; border-radius: 5px; text-decoration: none; }
 table { width: 100%; border-collapse: collapse; background: white; }
 th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
 th { background: #003366; color: white; }
@@ -7,3 +9,6 @@ th { background: #003366; color: white; }
 .records-scroll th, .records-scroll td { box-sizing: border-box; height: 41px; white-space: nowrap; }
 .records-scroll th { position: sticky; top: 0; z-index: 1; }
 .chart { max-width: 700px; background: white; padding: 20px; }
+.charts-row { display: flex; flex-wrap: wrap; gap: 20px; }
+.kpi-section { flex: 1 1 350px; min-width: 0; }
+.chart-header { text-align: center; }
