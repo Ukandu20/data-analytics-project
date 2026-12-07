@@ -12,3 +12,4 @@ th { background: #003366; color: white; }
 .charts-row { display: flex; flex-wrap: wrap; gap: 20px; }
 .kpi-section { flex: 1 1 350px; min-width: 0; }
 .chart-header { text-align: center; }
+.correlation-chart { min-height: 400px; }

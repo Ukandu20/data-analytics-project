@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Patient Analysis</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -24,6 +25,18 @@
             data-labels="{{ age_labels | tojson | forceescape }}"
             data-values="{{ age_values | tojson | forceescape }}"></canvas>
         </div>
+      </section>
+    </div>
+    <div class="charts-row">
+      <section class="kpi-section">
+        <h2 class="chart-header">Heart disease status by gender</h2>
+        <p>Patient counts; goal 0 indicates no heart disease and 1–4 indicates heart disease.</p>
+        <div class="chart"><canvas id="diseaseByGender"></canvas></div>
+      </section>
+      <section class="kpi-section">
+        <h2 class="chart-header">Spearman correlation matrix</h2>
+        <p>Rank correlations for selected variables. Correlation does not imply causation; goal is treated as ordered.</p>
+        <div class="chart correlation-chart" id="correlationMatrix"></div>
       </section>
     </div>
     
@@ -86,6 +99,32 @@
                     }
                 }
             });
+        new Chart(document.getElementById('diseaseByGender'), {
+            type: 'bar',
+            plugins: [valueLabels],
+            data: {
+                labels: {{ disease_genders | tojson }},
+                datasets: [
+                    {label: 'No heart disease', data: {{ disease_absent | tojson }}, backgroundColor: 'steelblue'},
+                    {label: 'Heart disease', data: {{ disease_present | tojson }}, backgroundColor: 'coral'}
+                ]
+            },
+            options: {
+                layout: {padding: {top: 20}},
+                scales: {y: {beginAtZero: true, ticks: {precision: 0}, title: {display: true, text: 'Patient count'}}}
+            }
+        });
+        Plotly.newPlot('correlationMatrix', [{
+            type: 'heatmap',
+            x: {{ correlation_columns | tojson }},
+            y: {{ correlation_columns | tojson }},
+            z: {{ correlation_values | tojson }},
+            zmin: -1, zmax: 1, zmid: 0,
+            colorscale: 'RdBu', reversescale: true,
+            texttemplate: '%{z}',
+            hovertemplate: '%{x} / %{y}: %{z}<extra></extra>',
+            colorbar: {title: 'Spearman'}
+        }], {margin: {l: 80, r: 40, t: 15, b: 80}, yaxis: {autorange: 'reversed'}}, {responsive: true});
     </script>
 </body>
 </html>

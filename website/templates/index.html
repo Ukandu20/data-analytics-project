@@ -17,8 +17,21 @@
     <div class="records-scroll" role="region" aria-label="Patient records" tabindex="0">
     <table>
         <thead><tr>
-            <th>ID</th><th>Age</th><th>Gender</th>
-            <th>chest pain type</th><th>Rest BP (mm Hg)</th>
+            <th>patient_id</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Chest pain type (cp)</th>
+            <th>Resting blood pressure, mm Hg (trestbps)</th>
+            <th>Serum cholesterol, mg/dl (chol)</th>
+            <th>Fasting blood sugar above 120 mg/dl (fbs)</th>
+            <th>Resting ecg</th>
+            <th>Maximum heart rate achieved (thalach)</th>
+            <th>Exercise-induced angina (exang)</th>
+            <th>ST depression induced by exercise relative to rest (oldpeak)</th>
+            <th>Slope of peak exercise ST segment (slope)</th>
+            <th>Number of major vessels colored by fluoroscopy (ca)</th>
+            <th>Thallium test result (thal)</th>
+            <th>Diagnosis of heart disease (goal)</th>
         </tr></thead>
         <tbody>
         {% for patient in patients %}
@@ -28,9 +41,19 @@
             <td>{{ patient['gender'] }}</td>
             <td>{{ patient['cp'] }}</td>
             <td>{{ patient['trestbps'] }}</td>
+            <td>{{ patient['chol'] }}</td>
+            <td>{{ patient['fbs'] }}</td>
+            <td>{{ patient['restecg'] }}</td>
+            <td>{{ patient['thalach'] }}</td>
+            <td>{{ patient['exang'] }}</td>
+            <td>{{ patient['oldpeak'] }}</td>
+            <td>{{ patient['slope'] }}</td>
+            <td>{{ patient['ca'] }}</td>
+            <td>{{ patient['thal'] }}</td>
+            <td>{{ patient['goal'] }}</td>
         </tr>
         {% else %}
-        <tr><td colspan="5">No records found.</td></tr>
+        <tr><td colspan="16">No records found.</td></tr>
         {% endfor %}
         </tbody>
     </table>

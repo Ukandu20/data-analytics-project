@@ -6,7 +6,7 @@ This project explores the processed Cleveland Heart Disease dataset from the [UC
 
 The source dataset has 303 records. After rows with missing values are removed, the current database contains 297 records in the `patients` table in `database/project.db`. The table has 16 columns: `patient_id`, `age`, `gender`, `sex`, `cp`, `trestbps`, `chol`, `fbs`, `restecg`, `thalach`, `exang`, `oldpeak`, `slope`, `ca`, `thal`, and `goal`. The `goal` column records heart disease status: 0 indicates absence and 1–4 indicate presence.
 
-The website's records table displays five columns: patient ID, age, gender, chest pain type (`cp`), and resting blood pressure (`trestbps`, in mm Hg).
+The website's records table displays all 16 columns with descriptive headings. Scroll horizontally to see the full table.
 
 ## Website features
 
